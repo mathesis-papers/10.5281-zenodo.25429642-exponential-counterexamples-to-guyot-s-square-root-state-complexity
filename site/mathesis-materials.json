@@ -1,0 +1,14 @@
+{
+  "doi": null,
+  "reading": {
+    "en": "https://papers.trureturing.org/10.5281-zenodo.25429642-exponential-counterexamples-to-guyot-s-square-root-state-complexity/en/",
+    "zh": "https://papers.trureturing.org/10.5281-zenodo.25429642-exponential-counterexamples-to-guyot-s-square-root-state-complexity/zh/"
+  },
+  "repository_url": "https://github.com/mathesis-papers/10.5281-zenodo.25429642-exponential-counterexamples-to-guyot-s-square-root-state-complexity",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/10.5281-zenodo.25429642-exponential-counterexamples-to-guyot-s-square-root-state-complexity/",
+  "slides": [],
+  "version": 1,
+  "visualizations": [],
+  "work": "guyot-2024-square-root-state-complexity"
+}

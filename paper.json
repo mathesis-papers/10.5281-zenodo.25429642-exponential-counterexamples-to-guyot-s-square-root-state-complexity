@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 73563,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "57b227be822b51de2121f44f918e829c3994a6c91efaae0ae4374b855f8153ac",
+      "sha256": "57b227be822b51de2121f44f918e829c3994a6c91efaae0ae4374b855f8153ac"
+    },
+    "source": {
+      "bytes": 9429,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "ee135a8e834f3aec5dfb8d291386ead6db77a49821254d6f52c263662441decd",
+      "sha256": "ee135a8e834f3aec5dfb8d291386ead6db77a49821254d6f52c263662441decd"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We refute Guyot’s Conjecture 2.10 (arXiv:2407.10355v1, §2.2, p. 10) and the quadratic growth conjecture in §4, p. 20, by constructing a binary word of length 8k−1 whose subword closure has a square root with at least 2^k left quotients. A suffix selects a bit by aligning it with an empty gap. Swapping the last two letters of Guyot’s proposed maximizer at length 3m raises the count from m²−m+3 to m² for m ≥ 4.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 73563,
+      "sha256": "57b227be822b51de2121f44f918e829c3994a6c91efaae0ae4374b855f8153ac",
+      "url": "/api/v1/collected-papers/guyot-2024-square-root-state-complexity/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-19T21:03:38.770676855Z",
+    "record": "guyot-2024-square-root-state-complexity",
+    "repository_name": "10.5281-zenodo.25429642-exponential-counterexamples-to-guyot-s-square-root-state-complexity",
+    "source": {
+      "bytes": 9429,
+      "sha256": "ee135a8e834f3aec5dfb8d291386ead6db77a49821254d6f52c263662441decd",
+      "url": "/api/v1/collected-papers/guyot-2024-square-root-state-complexity/files/source?version=1"
+    },
+    "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-19T21:03:38.770676855Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "guyot-2024-square-root-state-complexity"
+  }
+}

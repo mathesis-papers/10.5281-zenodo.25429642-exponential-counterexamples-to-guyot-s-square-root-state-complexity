@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Exponential counterexamples to Guyot's square-root state complexity conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Subword-closed languages; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Exponential counterexamples to Guyot's square-root state complexity conjecture}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Guyot's Conjecture~2.10 (arXiv:2407.10355v1, \S2.2, p.~10)
+and the quadratic growth conjecture in \S4, p.~20, by constructing a
+binary word of length $8k-1$ whose subword closure has a square root
+with at least $2^k$ left quotients. A suffix selects one of $k$ bits
+by aligning it with a pair of adjacent zeros in a fixed block.
+At length $3m$, swapping the last two letters of
+Guyot's proposed maximizer raises the count from $m^2-m+3$ to $m^2$
+for every $m\ge4$.
+\end{abstract}
+
+\section{The square root of a subword closure}
+For a finite word $w$, let $\downarrow w$ consist of all words
+$x\preceq w$ obtainable by deleting letters. How many states does a
+complete deterministic automaton need for
+$L(w)=\sqrt{\downarrow w}=\{x:xx\preceq w\}$?
+We show that even for binary $w$ the worst case is exponential in $|w|$.
+
+We count all left quotients $K/p=\{y:py\in K\}$, including the empty
+one when it occurs, and denote their number by $\kappa(K)$
+\cite[p.~3]{BJZ}.
+This is the state count of a smallest complete deterministic automaton.
+Prefixes reaching the same state have the same continuations, and
+the quotients themselves form an automaton with start state $K$,
+transition $K/p\mapsto K/(pa)$ on $a$, and acceptance by containment
+of the empty word $\varepsilon$.
+
+Let $V_r$ list the first $r$ letters in order, with $V_0=\varepsilon$.
+Following Guyot \cite[Definition~2.7, p.~9, and p.~10]{G}, put
+\[
+ \alpha(n)=\max_{|w|\le n}\kappa(L(w)),\qquad c(n)=\lceil n/3\rceil,
+ \qquad U_n=V_{c(n)}V_{c(n)}V_{n-2c(n)}
+\]
+where the last index is nonnegative. The maximum ranges over finite nonempty alphabets. His Conjecture~2.10 reads
+\[
+ \forall n\in\mathbb N_{>0},\quad
+ \kappa(L(U_n))=\alpha(n)\le c(n)^2-c(n)+3.
+\]
+At $n=1$ the printed last index is negative. All our comparisons
+with $U_n$ use $n\ge2$. Write $\alpha_2$ for the binary maximum.
+
+\begin{theorem}\label{binary}
+For every $n\ge 1$,
+\[
+ 2^{\lfloor(n+1)/8\rfloor}\le\alpha_2(n)\le\alpha(n)\le 2^n+1 .
+\]
+\end{theorem}
+
+Binary lower bounds for taking the downward closure of a language
+with several generators appear in \cite[Theorem~4.1, p.~11]{KNS}.
+Two useful ideas from subsequence testing are selecting an indexed
+bit \cite[Claim~6, pp.~40:7--40:8]{BR} and forcing alignment by
+equal zero counts \cite[Proposition~3, pp.~10--11]{DR}.
+Here a single word stays fixed throughout. The two copies of the
+same suffix force both ends of the interval in which the bit is read.
+
+\begin{proof}
+Fix $k\ge1$ and concatenate the following three binary words:
+\[
+ A=0(10)^k0^{k-1}1,\qquad B=(01)^{k-1}00(10)^{k-1},
+ \qquad D=10^{k-1}.
+\]
+Then $W=ABD$ has length $8k-1$. For $b=(b_0,\ldots,b_{k-1})$
+with each $b_i\in\{0,1\}$ and $0\le j<k$, put
+\[
+ x_b=0\prod_{i=0}^{k-1}(1^{b_i}0),
+ \qquad y_j=0^j1\,0^{k-1-j}.
+\]
+We claim
+\begin{equation}\label{test}
+ (x_by_j)^2\preceq W\quad\Longleftrightarrow\quad b_j=0 .
+\end{equation}
+Mark the one in each copy of $y_j$. At least $k+1$ zeros precede
+the first mark, so its earliest possible position is the final one
+of $A$. The second mark comes no later than the first letter of $D$.
+The intervening word $0^{k-1-j}x_b0^j$ needs exactly $2k$ zeros.
+These exhaust the zeros of $B$, forcing them to be used in order.
+The gap carrying $b_j$ follows zero number $(k-1-j)+1+j=k$,
+counting from one. This is the central gap of $B$, which is empty.
+
+Conversely, if $b_j=0$, place the marks at those two extreme positions.
+All other gaps between successive zeros of $B$ contain a one.
+Before the first mark, $0(10)^k$ accommodates $x_b$ and the next
+$k-1$ zeros accommodate $0^j$. After the second mark there are
+enough zeros for $0^{k-1-j}$. This proves \eqref{test}, including $k=1$.
+
+Two different vectors disagree at some $j$, so $y_j$ separates
+their quotients. Take $k=\lfloor(n+1)/8\rfloor$ if positive.
+For $k=0$ the lower bound is automatic. For the upper bound,
+every prefix with a nonempty quotient belongs to $L(w)$ by deletion
+and hence is a subword of $w$. There are at most $2^{|w|}$ choices of
+positions, plus one empty quotient.
+\end{proof}
+
+\begin{corollary}\label{roots}
+For each fixed integer $r\ge2$, the maximum number of quotients of
+$\{x:x^r\preceq w\}$ over binary words of length at most $n$ is
+$2^{\Theta(n)}$. The same order holds over arbitrary finite alphabets.
+\end{corollary}
+\begin{proof}
+Prepend $r-2$ copies of $(01)^{2k}$ to $W$. Each block accommodates
+$x_by_j$, a concatenation of $2k$ factors from $\{0,01\}$.
+Conversely, the last two copies start with zero after
+$2k(r-2)$ zeros have been matched. The prepended part contains
+exactly that many zeros, so both copies must lie in $W$.
+Thus \eqref{test} holds with power $r$ and host length $4rk-1$.
+The same upper bound follows by deletion.
+\end{proof}
+
+Guyot observes that $\kappa(\downarrow w)=|w|+2$
+\cite[Lemma~1.15, p.~6]{G}. Indeed, greedy matching leaves the
+closure of the remaining suffix, all suffixes occur by reading
+prefixes, and their lengths distinguish them. Failure gives the
+empty quotient. Thus the question in \cite[pp.~3--4]{G} about a
+quadratic bound for arbitrary downward closed languages has a
+negative answer even for a single generator.
+
+\section{An exact comparison with Guyot's word}
+For $n=3m$ we have $U_n=V_m^3$. Number the letters $1,\ldots,m$
+and write $e=m-1$ and $f=m$.
+
+\begin{theorem}\label{main}
+For $m\ge4$, let $T_m=V_mV_mV_{m-2}fe$. Then
+\[
+ \alpha(3m)\ge\kappa(L(T_m))=m^2>m^2-m+3=\kappa(L(U_{3m})).
+\]
+\end{theorem}
+
+Guyot proved the last equality by counting quotients of subwords
+of cyclic shifts of $V_m$ \cite[Propositions~2.5 and 2.6, pp.~8--9]{G}.
+We track how the swap changes these subwords and their quotients.
+
+
+
+Call a word \emph{cyclically increasing} if it is a subword of some
+cyclic shift of $V_m$. Such a word is strictly increasing or consists
+of two nonempty strictly increasing runs $A B$ with every letter of
+$B$ smaller than every letter of $A$. Let $C$ be the set of these
+words, including $\varepsilon$.
+
+\begin{lemma}\label{words}
+We have $L(U_{3m})=C$ and
+\[
+ L(T_m)= C\ \cup\
+ \{zfe:\ \varepsilon\ne z\preceq V_{m-2}\}.
+\]
+\end{lemma}
+
+\begin{proof}
+In either word each letter occurs three times, so any $x$ whose
+square embeds has distinct letters. Each increasing $x$ fits twice
+in the first two blocks. For $x=AB$ as above, embed $A$ in block
+one, $BA$ in block two and $B$ in block three. This works in both
+words since $B$ omits $f$.
+
+Conversely, take a nonempty $x$ with $xx$ embedded. The first copy
+ends by block two, since its last letter must occur again and block
+three has no repetitions. Thus $x$ has at most one descent.
+If there is one, write $x=AB$ for its two increasing runs. The
+descent forces $B$ into block two in the first copy. If the last
+letter of $B$ is smaller than the first of $A$, we have $x\in C$.
+Otherwise the second copy must start in block three. It has a descent,
+so this requires the swapped block, and the descent must be $fe$.
+Hence $x=zfe$ with $z\preceq V_{m-2}$, where $z$ is nonempty since
+$fe\in C$. Conversely, embed $zf$ in block one, $e$ in block two,
+and $zfe$ in block three.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Write $[a,b]$ for the word $a(a+1)\cdots b$, empty if $a>b$,
+and identify it with its letter set when discussing single letters.
+Both languages are closed under deletion, so every prefix outside
+the language gives the empty quotient. A prefix in the language
+has $\varepsilon$ in its quotient. We distinguish these nonempty
+quotients by the sets of letters they contain.
+
+For $C$, a nonempty increasing prefix $p$ with first letter $i$ and
+last letter $j$ has quotient
+\[
+ C/p=\downarrow\bigl([j+1,m][1,i-1]\bigr).
+\]
+Indeed the continuation can run forward from $j$ and wrap once,
+stopping before $i$. If $p$ has already wrapped, with first letter
+$i$ and last letter $j<i$, its quotient is $\downarrow[j+1,i-1]$.
+These yield all nonempty proper intervals on the circle
+$1,2,\ldots,m,1$, as well as $\{\varepsilon\}$. For an interval
+of length $1$ through $m-1$, take $j$ immediately before it and
+$i$ immediately after it. The prefix $ij$ works when $i\ne j$,
+and the single letter $i$ works otherwise. Distinct intervals
+have distinct letter sets, and their cyclic order fixes the
+quotient. There are $m(m-1)$ such intervals. Adding the initial
+quotient, $\{\varepsilon\}$ (from $21$), and the empty quotient
+(from $11$) gives $m^2-m+3$.
+
+Now let $K=L(T_m)$. By Lemma~\ref{words}, a completed word
+$zfe$ outside $C$ has quotient $\{\varepsilon\}$. A prefix in $C$
+that has already wrapped admits no extra continuation, since every
+proper prefix of $zfe$ is increasing. For a nonempty increasing
+prefix $p$ with endpoints $i,j$, the extra continuations are as follows.
+\begin{itemize}
+\item If $j<e$, they are $yfe$ for $y\preceq[j+1,m-2]$.
+They depend only on $j$ and leave the one-letter tests unchanged.
+Here the old interval contains both $e$ and $f$ and determines $i,j$.
+A wrapped prefix cannot give this interval since it omits $f$
+from its continuations.
+\item If $j=e$, or if $j=f$ and $p$ contains $e$, there is no
+extra continuation. The prefix $f$ alone also keeps its quotient,
+since $fe\in C$.
+\item If $j=f$, $i\le m-2$ and $p$ omits $e$, then
+\[
+ K/p=(\downarrow[1,i-1])\cup\{e\}.
+\]
+Indeed $p=zf$ and only the final $e$ remains. Each such quotient
+occurs at $if$. For $i=1$ it equals $\downarrow e$, already
+attained at $f(m-2)$. For $2\le i\le m-2$ its letters form two
+separate intervals, since both $m-2$ and $f$ are missing.
+\end{itemize}
+All old interval tests still occur. In the last case the original
+quotient of $if$ is realized by $ief$. The initial quotient still
+contains every letter, and $21$ and $11$ still give the two
+quotients without letters. The disconnected sets are pairwise
+distinct and contribute exactly $m-3$ new quotients. Thus the count
+is $m^2-m+3+(m-3)=m^2$. Since $|T_m|=3m$, the theorem follows.
+\end{proof}
+
+\paragraph{The first extra quotient.}
+For $m=4$, write $a,b,c,d$ for $1,2,3,4$. After $bd$ the
+continuations in $K$ are $\varepsilon,a,c$. The continuation $c$
+comes from $bdc$, whereas $bda$ follows the cyclic order.
+The set $\{a,c\}$ is disconnected on the four-letter circle.
+
+\section{The first failure and verification}
+Theorem~\ref{main} answers the extension question in Guyot's
+Remark~2.11 \cite[p.~10]{G} negatively at length twelve.
+The word $\mathtt{abcdabcdabdc}$ gives sixteen states against the
+proposed fifteen. The maximum is larger still.
+
+\begin{proposition}[Finite enumeration]\label{finite}
+For $n=1,\ldots,13$ in order, the values of $\alpha(n)$ are
+\[
+ 2,\ 3,\ 3,\ 4,\ 5,\ 5,\ 7,\ 9,\ 9,\ 12,\ 15,\ 17,\ 20 .
+\]
+The last two values occur at $\mathtt{abcacabcacab}$ and
+$\mathtt{abcadabcadbac}$, respectively.
+\end{proposition}
+\begin{proof}
+The accompanying \texttt{maxima.cpp} computes running maxima starting
+with the empty word. A letter occurring once cannot occur in a square,
+so deleting all such letters preserves the root language. Dropping
+unused alphabet symbols preserves the count since the empty quotient
+is already reachable over any nonempty alphabet. For the empty word
+we retain a nonempty alphabet. At most six letters remain at length
+at most thirteen. Introduce them in order of first occurrence,
+trying each old letter and the next new one. Discard a branch if
+there are fewer positions left than letters still occurring once.
+This enumerates every necessary word up to renaming.
+
+For each word, start at $\varepsilon$ and extend a prefix $p$ by a
+letter $a$ exactly when $(pa)^2$ embeds. Greedy matching suffices
+because each earliest match leaves the longest possible suffix.
+Deletion closure ensures that rejected prefixes have no accepted
+extension. Assign them state zero. In decreasing order of prefix
+length, identify accepted prefixes with identical vectors of child
+states. This is exact by induction: all accept $\varepsilon$, and
+the first letter of any other continuation selects its child.
+Counting the resulting states gives the displayed values.
+\end{proof}
+
+\paragraph{Verification scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean}{Lean source},
+\texttt{state\_lower\_bound} separates sixteen prefixes of the
+four-letter example using $\varepsilon$ and the four individual
+letters as suffixes. The theorem \texttt{result} refutes the
+universal automaton bound. The binary construction,
+the higher roots and the exact three-block counts have written proofs.
+The supplementary \texttt{check.py} checks \eqref{test} through $k=12$,
+the sixteen prefix tests and both three-block counts for $4\le m\le8$.
+Proposition~\ref{finite} uses the separate exhaustive computation.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{BR} Karl Bringmann and Bhaskar Ray Chaudhury.
+\emph{Sketching, Streaming, and Fine-Grained Complexity of (Weighted) LCS}.
+2018. \href{https://arxiv.org/pdf/1810.01238v1}{arXiv:1810.01238v1}.
+\bibitem{BJZ} Janusz Brzozowski, Galina Jir\'askov\'a and Chenglong Zou.
+\emph{Quotient Complexity of Closed Languages}. 2009.
+\href{https://arxiv.org/pdf/0912.1034v1}{arXiv:0912.1034v1}.
+\bibitem{DR} Mason DiCicco and Daniel Reichman.
+\emph{The Learning and Communication Complexity of Subsequence Containment}.
+2023. \href{https://arxiv.org/pdf/2112.13399v6}{arXiv:2112.13399v6}.
+\bibitem{G} J\'er\^ome Guyot.
+\emph{On the State Complexity of Square Root and Substitution for
+Subword-Closed Languages}. 2024.
+\href{https://arxiv.org/pdf/2407.10355v1}{arXiv:2407.10355v1}.
+\bibitem{KNS} P. Karandikar, M. Niewerth and Ph. Schnoebelen.
+\emph{On the state complexity of closures and interiors of regular languages
+with subwords and superwords}. 2015.
+\href{https://arxiv.org/pdf/1406.0690v4}{arXiv:1406.0690v4}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

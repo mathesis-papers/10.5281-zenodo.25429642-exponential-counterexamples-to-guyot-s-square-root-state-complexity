@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:guyot-2024-square-root-state-complexity:1:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+      },
+      "lineage": "collected:guyot-2024-square-root-state-complexity:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "guyot-2024-square-root-state-complexity",
+      "scope": "in_scope",
+      "statement": "For every $n\\ge 1$,\n\\[\n 2^{\\lfloor(n+1)/8\\rfloor}\\le\\alpha_2(n)\\le\\alpha(n)\\le 2^n+1 .\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "guyot-2024-square-root-state-complexity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:guyot-2024-square-root-state-complexity:1:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+      },
+      "lineage": "collected:guyot-2024-square-root-state-complexity:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "guyot-2024-square-root-state-complexity",
+      "scope": "in_scope",
+      "statement": "For each fixed integer $r\\ge2$, the maximum number of quotients of\n$\\{x:x^r\\preceq w\\}$ over binary words of length at most $n$ is\n$2^{\\Theta(n)}$. The same order holds over arbitrary finite alphabets.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "guyot-2024-square-root-state-complexity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:guyot-2024-square-root-state-complexity:1:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+      },
+      "lineage": "collected:guyot-2024-square-root-state-complexity:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "guyot-2024-square-root-state-complexity",
+      "scope": "in_scope",
+      "statement": "For $m\\ge4$, let $T_m=V_mV_mV_{m-2}fe$. Then\n\\[\n \\alpha(3m)\\ge\\kappa(L(T_m))=m^2>m^2-m+3=\\kappa(L(U_{3m})).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "guyot-2024-square-root-state-complexity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:guyot-2024-square-root-state-complexity:1:s4",
+      "kind": "paper",
+      "label": "Lemma",
+      "lean_source": {
+        "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+      },
+      "lineage": "collected:guyot-2024-square-root-state-complexity:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "guyot-2024-square-root-state-complexity",
+      "scope": "in_scope",
+      "statement": "We have $L(U_{3m})=C$ and\n\\[\n L(T_m)= C\\ \\cup\\\n \\{zfe:\\ \\varepsilon\\ne z\\preceq V_{m-2}\\}.\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "guyot-2024-square-root-state-complexity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:guyot-2024-square-root-state-complexity:1:s5",
+      "kind": "paper",
+      "label": "Proposition",
+      "lean_source": {
+        "revision": "51d5f84528467498cce1f838f345e271dce81ee9",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/51d5f84528467498cce1f838f345e271dce81ee9/D5/S0/Automata/GuyotSquareRootStateComplexityRefutation.lean"
+      },
+      "lineage": "collected:guyot-2024-square-root-state-complexity:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "guyot-2024-square-root-state-complexity",
+      "scope": "in_scope",
+      "statement": "For $n=1,\\ldots,13$ in order, the values of $\\alpha(n)$ are\n\\[\n 2,\\ 3,\\ 3,\\ 4,\\ 5,\\ 5,\\ 7,\\ 9,\\ 9,\\ 12,\\ 15,\\ 17,\\ 20 .\n\\]\nThe last two values occur at $\\mathtt{abcacabcacab}$ and\n$\\mathtt{abcadabcadbac}$, respectively.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Exponential counterexamples to Guyot's square-root state complexity conjecture",
+      "toolchain": null,
+      "version": 1,
+      "work": "guyot-2024-square-root-state-complexity"
+    }
+  ]
+}

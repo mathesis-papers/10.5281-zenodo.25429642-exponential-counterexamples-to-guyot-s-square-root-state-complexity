@@ -5,13 +5,15 @@
 We refute Guyot’s Conjecture 2.10 (arXiv:2407.10355v1, §2.2, p. 10) and the quadratic growth conjecture in §4, p. 20, by constructing a binary word of length 8k−1 whose subword closure has a square root with at least 2^k left quotients. A suffix selects a bit by aligning it with an empty gap. Swapping the last two letters of Guyot’s proposed maximizer at length 3m raises the count from m²−m+3 to m² for m ≥ 4.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25429643](https://doi.org/10.5281/zenodo.25429643)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25429642](https://doi.org/10.5281/zenodo.25429642)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [guyot-2024-square-root-state-complexity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/guyot-2024-square-root-state-complexity?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Exponential counterexamples to Guyot's square-root state complexity conjecture. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/guyot-2024-square-root-state-complexity?version=1
+Haobo Ma, Wenlin Zhang (2026). Exponential counterexamples to Guyot's square-root state complexity conjecture. Mathesis, version 1. https://doi.org/10.5281/zenodo.25429643
 
 ## Statement progress
 
